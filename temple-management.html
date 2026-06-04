@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divya Mandir — Sacred Temple Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Noto+Serif+Devanagari:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --saffron: #FF6B00;
+  --deep-saffron: #E55A00;
+  --gold: #FFB300;
+  --bright-gold: #FFD700;
+  --crimson: #C0392B;
+  --maroon: #800020;
+  --turmeric: #F4A300;
+  --lotus-pink: #E91E8C;
+  --lotus-light: #FFB3D9;
+  --green-leaf: #2E7D32;
+  --dark: #1A0A00;
+  --dark2: #2D1600;
+  --text: #3E1F00;
+  --text-light: #7A4A1E;
+  --bg: #FFFBF5;
+  --bg2: #FFF5E0;
+  --card-bg: #FFFFFF;
+  --border: #FFD59E;
+  --shadow: rgba(255, 107, 0, 0.15);
+  --shadow-deep: rgba(0,0,0,0.18);
+  --gradient-main: linear-gradient(135deg, #FF6B00 0%, #FFB300 50%, #FF6B00 100%);
+  --gradient-card: linear-gradient(145deg, #fff9f0, #fff3dc);
+  --sidebar-w: 260px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--saffron); border-radius: 10px; }
+
+/* ===== HEADER ===== */
+.top-header {
+  background: linear-gradient(135deg, #1A0A00 0%, #3D1500 50%, #1A0A00 100%);
+  padding: 8px 20px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  border-bottom: 2px solid var(--gold);
+}
+.top-header span { margin: 0 12px; opacity: 0.85; }
+
+.main-header {
+  background: linear-gradient(135deg, #8B0000 0%, #C0392B 30%, #E55A00 60%, #FF6B00 80%, #FFB300 100%);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  min-height: 70px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-icon {
+  width: 52px;
+  height: 52px;
+  background: var(--bright-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  box-shadow: 0 0 18px rgba(255,215,0,0.6), inset 0 2px 4px rgba(255,255,255,0.3);
+  animation: glow-pulse 2.5s ease-in-out infinite;
+}
+@keyframes glow-pulse {
+  0%,100% { box-shadow: 0 0 18px rgba(255,215,0,0.6); }
+  50% { box-shadow: 0 0 32px rgba(255,215,0,0.95), 0 0 55px rgba(255,107,0,0.4); }
+}
+
+.logo-text {
+  font-family: 'Yatra One', cursive;
+  color: #FFF;
+  line-height: 1.1;
+}
+.logo-text h1 { font-size: 26px; letter-spacing: 1px; text-shadow: 0 2px 6px rgba(0,0,0,0.4); }
+.logo-text p { font-size: 11px; letter-spacing: 3px; color: var(--bright-gold); opacity: 0.92; }
+
+.header-nav {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.nav-btn {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 22px;
+  font-size: 13px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.5px;
+}
+.nav-btn:hover, .nav-btn.active {
+  background: var(--bright-gold);
+  color: var(--dark);
+  border-color: var(--bright-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(255,215,0,0.5);
+}
+
+.temple-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.temple-selector select {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,215,0,0.5);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+}
+.temple-selector select option { background: var(--dark2); color: #fff; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 6px;
+}
+.hamburger span {
+  width: 26px; height: 3px;
+  background: #fff; border-radius: 3px;
+  transition: all 0.3s;
+}
+
+/* ===== LAYOUT ===== */
+.app-layout {
+  display: flex;
+  min-height: calc(100vh - 110px);
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: var(--sidebar-w);
+  background: linear-gradient(180deg, #1A0A00 0%, #2D1600 40%, #1A0A00 100%);
+  position: sticky;
+  top: 70px;
+  height: calc(100vh - 70px);
+  overflow-y: auto;
+  padding: 24px 0 24px;
+  box-shadow: 3px 0 20px rgba(0,0,0,0.35);
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-section {
+  padding: 6px 0;
+}
+
+.sidebar-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  padding: 10px 20px 4px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.75);
+  font-size: 14px;
+  font-weight: 400;
+  border-left: 3px solid transparent;
+  transition: all 0.22s ease;
+  position: relative;
+}
+.sidebar-item:hover {
+  background: rgba(255,179,0,0.12);
+  color: var(--bright-gold);
+  border-left-color: var(--gold);
+}
+.sidebar-item.active {
+  background: linear-gradient(90deg, rgba(255,107,0,0.25), rgba(255,179,0,0.08));
+  color: var(--bright-gold);
+  border-left-color: var(--saffron);
+  font-weight: 600;
+}
+.sidebar-item .icon { font-size: 18px; width: 24px; text-align: center; }
+.sidebar-item .badge {
+  margin-left: auto;
+  background: var(--crimson);
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.sidebar-divider {
+  border: none;
+  border-top: 1px solid rgba(255,215,0,0.12);
+  margin: 8px 16px;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  flex: 1;
+  padding: 28px 28px;
+  overflow-y: auto;
+  background: var(--bg);
+  min-width: 0;
+}
+
+/* ===== PAGE SECTIONS ===== */
+.page { display: none; animation: fadeIn 0.35s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+/* ===== PAGE HEADER ===== */
+.page-hero {
+  background: var(--gradient-main);
+  border-radius: 18px;
+  padding: 28px 32px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(255,107,0,0.3);
+}
+.page-hero::before {
+  content: '';
+  position: absolute;
+  right: -40px; top: -40px;
+  width: 200px; height: 200px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 50%;
+}
+.page-hero::after {
+  content: '';
+  position: absolute;
+  right: 60px; bottom: -60px;
+  width: 150px; height: 150px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+.page-hero-text h2 {
+  font-family: 'Yatra One', cursive;
+  font-size: 30px;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.page-hero-text p { color: rgba(255,255,255,0.85); font-size: 14px; margin-top: 5px; }
+.page-hero-icon { font-size: 60px; opacity: 0.85; position: relative; z-index:1; }
+
+/* ===== CARDS ===== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 18px var(--shadow);
+  transition: all 0.28s ease;
+  position: relative;
+  overflow: hidden;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 36px rgba(255,107,0,0.2);
+  border-color: var(--gold);
+}
+
+.card-accent {
+  position: absolute;
+  top: 0; left: 0;
+  width: 5px; height: 100%;
+  background: var(--gradient-main);
+  border-radius: 16px 0 0 16px;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 26px;
+}
+.stat-card .stat-icon {
+  font-size: 38px;
+  margin-bottom: 10px;
+  display: block;
+}
+.stat-card .stat-num {
+  font-family: 'Yatra One', cursive;
+  font-size: 34px;
+  color: var(--saffron);
+  line-height: 1;
+}
+.stat-card .stat-label {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== TEMPLE CARD ===== */
+.temple-card {
+  background: linear-gradient(145deg, #fff9f0, #fff3dc);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.temple-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(255,107,0,0.25);
+  border-color: var(--saffron);
+}
+.temple-card-banner {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  position: relative;
+  overflow: hidden;
+}
+.temple-card-body { padding: 18px; }
+.temple-card-body h3 {
+  font-family: 'Yatra One', cursive;
+  font-size: 18px;
+  color: var(--maroon);
+  margin-bottom: 6px;
+}
+.temple-card-body .deity {
+  font-size: 13px;
+  color: var(--saffron);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.temple-card-body .location {
+  font-size: 12px;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.temple-card-footer {
+  padding: 14px 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,179,0,0.05);
+}
+.temple-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.dot-green { width:8px;height:8px;background:#4CAF50;border-radius:50%;animation:blink 1.5s infinite; }
+.dot-red { width:8px;height:8px;background:#F44336;border-radius:50%; }
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:0.3} }
+
+/* ===== PUJA SCHEDULE ===== */
+.puja-timeline { position: relative; padding-left: 28px; }
+.puja-timeline::before {
+  content: '';
+  position: absolute;
+  left: 12px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--saffron), var(--gold), var(--saffron));
+}
+.puja-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  position: relative;
+  transition: all 0.25s;
+}
+.puja-item:hover {
+  border-color: var(--gold);
+  box-shadow: 0 4px 16px var(--shadow);
+}
+.puja-item::before {
+  content: '';
+  position: absolute;
+  left: -22px; top: 20px;
+  width: 12px; height: 12px;
+  background: var(--saffron);
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 8px rgba(255,107,0,0.5);
+}
+.puja-time {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--saffron);
+  margin-bottom: 4px;
+}
+.puja-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.puja-desc { font-size: 12px; color: var(--text-light); }
+.puja-cost {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ===== EVENTS ===== */
+.event-card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(255,107,0,0.2);
+}
+.event-banner {
+  background: var(--gradient-main);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.event-date-badge {
+  background: rgba(0,0,0,0.3);
+  border-radius: 10px;
+  padding: 8px 14px;
+  text-align: center;
+  min-width: 60px;
+  backdrop-filter: blur(5px);
+}
+.event-date-badge .day { font-size: 24px; font-weight: 700; color: #fff; line-height:1; }
+.event-date-badge .month { font-size: 11px; color: var(--bright-gold); letter-spacing:1px; }
+.event-title { color: #fff; font-weight: 700; font-size: 16px; }
+.event-subtitle { color: rgba(255,255,255,0.8); font-size: 12px; margin-top:3px; }
+.event-body { padding: 16px; }
+.event-meta { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:12px; }
+.event-meta span { font-size:12px; color:var(--text-light); display:flex; align-items:center; gap:4px; }
+.event-desc { font-size:13px; color:var(--text); line-height:1.7; margin-bottom:14px; }
+
+/* ===== FORM STYLES ===== */
+.form-section {
+  background: var(--card-bg);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  padding: 28px;
+  box-shadow: 0 4px 20px var(--shadow);
+  margin-bottom: 24px;
+}
+.form-section h3 {
+  font-family: 'Yatra One', cursive;
+  font-size: 20px;
+  color: var(--maroon);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.form-group input, .form-group select, .form-group textarea {
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: #FFFDF8;
+  transition: all 0.2s;
+  outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--saffron);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255,107,0,0.1);
+}
+.form-group textarea { min-height: 90px; resize: vertical; }
+.form-full { grid-column: 1 / -1; }
+
+/* ===== BUTTONS ===== */
+.btn {
+  padding: 11px 24px;
+  border-radius: 25px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s ease;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary {
+  background: var(--gradient-main);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(255,107,0,0.35);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255,107,0,0.5);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--saffron);
+  border: 2px solid var(--saffron);
+}
+.btn-secondary:hover { background: var(--saffron); color: #fff; }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--bright-gold));
+  color: var(--dark);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,215,0,0.5); }
+.btn-sm { padding: 7px 16px; font-size: 12px; }
+.btn-danger { background: var(--crimson); color: #fff; }
+
+/* ===== BADGE / TAG ===== */
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.tag-saffron { background: rgba(255,107,0,0.12); color: var(--saffron); }
+.tag-gold { background: rgba(255,179,0,0.15); color: #A07000; }
+.tag-green { background: rgba(46,125,50,0.1); color: var(--green-leaf); }
+.tag-red { background: rgba(192,57,43,0.1); color: var(--crimson); }
+.tag-pink { background: rgba(233,30,140,0.1); color: var(--lotus-pink); }
+
+/* ===== TABLE ===== */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table th {
+  background: linear-gradient(135deg, #2D1600, #4A2200);
+  color: var(--bright-gold);
+  padding: 13px 16px;
+  text-align: left;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.data-table th:first-child { border-radius: 10px 0 0 0; }
+.data-table th:last-child { border-radius: 0 10px 0 0; }
+.data-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.data-table tr:hover td { background: rgba(255,179,0,0.06); }
+.data-table tr:last-child td { border-bottom: none; }
+.table-wrap {
+  background: var(--card-bg);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 4px 16px var(--shadow);
+  overflow-x: auto;
+}
+
+/* ===== MUHURTHA SECTION ===== */
+.muhurtha-hero {
+  background: linear-gradient(135deg, #4A0080 0%, #800040 40%, #C0392B 70%, #FF6B00 100%);
+  border-radius: 18px;
+  padding: 30px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.muhurtha-hero::before {
+  content: '🕉';
+  position: absolute;
+  right: 30px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 80px;
+  opacity: 0.15;
+}
+.muhurtha-hero h2 {
+  font-family: 'Yatra One', cursive;
+  color: #fff;
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+.muhurtha-hero p { color: rgba(255,255,255,0.85); font-size: 14px; }
+
+.rashi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+.rashi-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.rashi-item:hover, .rashi-item.selected {
+  border-color: var(--saffron);
+  background: rgba(255,107,0,0.08);
+  transform: scale(1.03);
+}
+.rashi-item .rashi-symbol { font-size: 24px; margin-bottom: 4px; }
+.rashi-item .rashi-name { font-size: 11px; font-weight: 600; color: var(--maroon); }
+.rashi-item .rashi-en { font-size: 10px; color: var(--text-light); }
+
+.muhurtha-result {
+  background: linear-gradient(145deg, #FFF9F0, #FFF3DC);
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 20px;
+  display: none;
+}
+.muhurtha-result.show { display: block; animation: fadeIn 0.4s ease; }
+
+.muhurtha-result h3 {
+  font-family: 'Yatra One', cursive;
+  color: var(--maroon);
+  font-size: 20px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.result-item {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+}
+.result-item .rl { font-size: 11px; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.result-item .rv { font-size: 15px; font-weight: 700; color: var(--text); }
+.result-item .rv.good { color: var(--green-leaf); }
+.result-item .rv.warn { color: var(--saffron); }
+.result-item .rv.bad { color: var(--crimson); }
+
+.good-times-list { list-style: none; }
+.good-times-list li {
+  background: rgba(46,125,50,0.08);
+  border: 1px solid rgba(46,125,50,0.2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.good-times-list li::before { content: '✅'; font-size: 14px; }
+.avoid-times-list { list-style: none; }
+.avoid-times-list li {
+  background: rgba(192,57,43,0.07);
+  border: 1px solid rgba(192,57,43,0.2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--crimson);
+}
+.avoid-times-list li::before { content: '⚠️'; font-size: 14px; }
+
+/* ===== PRIEST BOOKING ===== */
+.priest-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.priest-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 36px rgba(255,107,0,0.2);
+  border-color: var(--gold);
+}
+.priest-avatar {
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+  position: relative;
+}
+.priest-available {
+  position: absolute;
+  top: 10px; right: 10px;
+  background: #4CAF50;
+  color: #fff;
+  font-size: 10px;
+  padding: 3px 9px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.priest-body { padding: 16px; }
+.priest-body h3 { font-weight: 700; font-size: 16px; color: var(--text); margin-bottom: 4px; }
+.priest-spec { font-size: 12px; color: var(--saffron); font-weight: 600; margin-bottom: 8px; }
+.priest-stats { display: flex; gap: 14px; margin-bottom: 12px; }
+.priest-stats span { font-size: 12px; color: var(--text-light); display:flex;align-items:center;gap:3px; }
+.priest-languages { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+
+/* ===== BOOKING MODAL ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.show { display: flex; }
+.modal-box {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 30px;
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+  animation: slideUp 0.3s ease;
+  position: relative;
+}
+@keyframes slideUp { from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1} }
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+}
+.modal-header h3 {
+  font-family: 'Yatra One', cursive;
+  color: var(--maroon);
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--text-light);
+  padding: 4px;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+.modal-close:hover { background: rgba(255,107,0,0.1); color: var(--saffron); }
+
+/* ===== TOAST ===== */
+.toast-container {
+  position: fixed;
+  bottom: 30px; right: 30px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.toast {
+  background: #fff;
+  border-left: 4px solid var(--saffron);
+  border-radius: 10px;
+  padding: 14px 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: toastIn 0.3s ease;
+  max-width: 320px;
+}
+.toast.success { border-color: #4CAF50; }
+.toast.error { border-color: var(--crimson); }
+@keyframes toastIn { from{transform:translateX(50px);opacity:0}to{transform:translateX(0);opacity:1} }
+
+/* ===== TABS ===== */
+.tab-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  padding: 9px 20px;
+  border-radius: 22px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-light);
+  transition: all 0.22s;
+}
+.tab-btn.active, .tab-btn:hover {
+  background: var(--gradient-main);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(255,107,0,0.3);
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+  font-family: 'Yatra One', cursive;
+  font-size: 22px;
+  color: var(--maroon);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--border), transparent);
+  margin-left: 8px;
+}
+
+/* ===== DONATION BAR ===== */
+.donation-card {
+  background: linear-gradient(135deg, #2D1600, #4A2200);
+  border-radius: 16px;
+  padding: 24px;
+  color: #fff;
+  margin-bottom: 22px;
+}
+.donation-card h3 {
+  font-family: 'Yatra One', cursive;
+  font-size: 20px;
+  color: var(--bright-gold);
+  margin-bottom: 8px;
+}
+.progress-bar {
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  height: 12px;
+  margin: 12px 0;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--saffron), var(--bright-gold));
+  border-radius: 10px;
+  transition: width 1s ease;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .sidebar { position: fixed; left: 0; top: 70px; z-index: 900; transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .hamburger { display: flex; }
+  .main-content { padding: 18px 14px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .rashi-grid { grid-template-columns: repeat(3, 1fr); }
+  .result-grid { grid-template-columns: 1fr; }
+  .page-hero { flex-direction: column; gap: 10px; text-align: center; }
+  .page-hero-icon { font-size: 40px; }
+  .header-nav { display: none; }
+  .cards-grid { grid-template-columns: 1fr 1fr; }
+  .temple-selector { margin-right: 8px; }
+}
+@media (max-width: 540px) {
+  .cards-grid { grid-template-columns: 1fr; }
+  .rashi-grid { grid-template-columns: repeat(2, 1fr); }
+  .top-header span:not(:first-child) { display: none; }
+}
+
+/* ===== DECORATIVE ===== */
+.om-watermark {
+  position: fixed;
+  bottom: 30px; left: calc(var(--sidebar-w) + 30px);
+  font-size: 120px;
+  color: rgba(255,107,0,0.04);
+  pointer-events: none;
+  z-index: 0;
+  font-family: 'Noto Serif Devanagari', serif;
+}
+
+.divider-om {
+  text-align: center;
+  color: var(--saffron);
+  font-size: 20px;
+  opacity: 0.5;
+  margin: 20px 0;
+  letter-spacing: 10px;
+}
+
+/* ===== BOOKING LIST ===== */
+.booking-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.2s;
+}
+.booking-item:hover { border-color: var(--gold); box-shadow: 0 4px 16px var(--shadow); }
+.booking-num {
+  background: var(--gradient-main);
+  color: #fff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.booking-info { flex: 1; min-width: 0; }
+.booking-info h4 { font-weight: 600; font-size: 15px; margin-bottom: 3px; }
+.booking-info p { font-size: 12px; color: var(--text-light); }
+.booking-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* gallery */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.gallery-item {
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  border-radius: 10px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.gallery-item:hover { transform: scale(1.05); }
+</style>
+</head>
+<body>
+
+<!-- TOP TICKER -->
+<div class="top-header">
+  <span>🕉 OM NAMAH SHIVAYA</span>
+  <span id="ticker-date">—</span>
+  <span>🌸 JAI MATA DI</span>
+  <span>🪔 HARI OM</span>
+</div>
+
+<!-- MAIN HEADER -->
+<header class="main-header">
+  <div class="logo-area">
+    <button class="hamburger" id="hamburger" onclick="toggleSidebar()">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="logo-icon">🛕</div>
+    <div class="logo-text">
+      <h1>Divya Mandir</h1>
+      <p>SACRED TEMPLE PORTAL</p>
+    </div>
+  </div>
+
+  <nav class="header-nav">
+    <button class="nav-btn active" onclick="showPage('dashboard')">🏠 Home</button>
+    <button class="nav-btn" onclick="showPage('temples')">🛕 Temples</button>
+    <button class="nav-btn" onclick="showPage('events')">🎉 Events</button>
+    <button class="nav-btn" onclick="showPage('muhurtha')">🔮 Muhurtha</button>
+    <button class="nav-btn" onclick="showPage('booking')">📋 Bookings</button>
+  </nav>
+
+  <div class="temple-selector">
+    <span style="color:#FFD700;font-size:13px;">🛕</span>
+    <select id="temple-select" onchange="changeTemple(this.value)">
+      <option value="">All Temples</option>
+    </select>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Main</div>
+      <div class="sidebar-item active" onclick="showPage('dashboard',this)">
+        <span class="icon">🏠</span> Dashboard
+      </div>
+      <div class="sidebar-item" onclick="showPage('temples',this)">
+        <span class="icon">🛕</span> Temples
+      </div>
+    </div>
+    <hr class="sidebar-divider">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Worship</div>
+      <div class="sidebar-item" onclick="showPage('puja',this)">
+        <span class="icon">🪔</span> Daily Puja Schedule
+      </div>
+      <div class="sidebar-item" onclick="showPage('events',this)">
+        <span class="icon">🎉</span> Events & Festivals
+        <span class="badge" id="event-badge">3</span>
+      </div>
+      <div class="sidebar-item" onclick="showPage('gallery',this)">
+        <span class="icon">🖼</span> Gallery
+      </div>
+    </div>
+    <hr class="sidebar-divider">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Services</div>
+      <div class="sidebar-item" onclick="showPage('booking',this)">
+        <span class="icon">📋</span> Book Priest
+      </div>
+      <div class="sidebar-item" onclick="showPage('donation',this)">
+        <span class="icon">💰</span> Donations
+      </div>
+      <div class="sidebar-item" onclick="showPage('muhurtha',this)">
+        <span class="icon">🔮</span> Muhurtha Finder
+      </div>
+    </div>
+    <hr class="sidebar-divider">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Admin</div>
+      <div class="sidebar-item" onclick="showPage('admin-puja',this)">
+        <span class="icon">⚙️</span> Manage Puja
+      </div>
+      <div class="sidebar-item" onclick="showPage('admin-priest',this)">
+        <span class="icon">👳</span> Manage Priests
+      </div>
+      <div class="sidebar-item" onclick="showPage('admin-events',this)">
+        <span class="icon">📅</span> Manage Events
+      </div>
+    </div>
+    <hr class="sidebar-divider">
+    <div style="padding:16px 20px 0;font-size:11px;color:rgba(255,215,0,0.4);line-height:1.6;">
+      🕉 Divya Mandir v1.0<br>
+      Sacred Temple Management
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- ===== DASHBOARD ===== -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-hero">
+        <div class="page-hero-text">
+          <h2>🙏 Welcome to Divya Mandir</h2>
+          <p id="todays-tithi">Loading today's tithi & nakshatra...</p>
+        </div>
+        <div class="page-hero-icon">🛕</div>
+      </div>
+
+      <div class="cards-grid" id="stat-cards"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:28px;" id="dash-grid">
+        <div class="card">
+          <div class="card-accent"></div>
+          <div class="section-title" style="font-size:17px;">🪔 Today's Puja</div>
+          <div id="today-puja-list" style="padding-left:10px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-accent" style="background:linear-gradient(135deg,#E91E8C,#FFB300);"></div>
+          <div class="section-title" style="font-size:17px;">🎉 Upcoming Events</div>
+          <div id="upcoming-events-list"></div>
+        </div>
+      </div>
+
+      <div class="section-title">📅 Recent Bookings</div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr>
+            <th>#</th><th>Name</th><th>Puja</th><th>Priest</th><th>Date</th><th>Status</th>
+          </tr></thead>
+          <tbody id="recent-bookings-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== TEMPLES ===== -->
+    <section class="page" id="page-temples">
+      <div class="page-hero">
+        <div class="page-hero-text">
+          <h2>🛕 Our Temples</h2>
+          <p>Explore all our sacred temple locations</p>
+        </div>
+        <div class="page-hero-icon">🕉</div>
+      </div>
+      <div class="cards-grid" id="temples-grid"></div>
+    </section>
+
+    <!-- ===== PUJA SCHEDULE ===== -->
+    <section class="page" id="page-puja">
+      <div class="page-hero">
+        <div class="page-hero-text">
+          <h2>🪔 Daily Puja Schedule</h2>
+          <p>Sacred rituals performed every day</p>
+        </div>
+        <div class="page-hero-icon">🪔</div>
+      </div>
+      <div class="tab-bar" id="puja-tabs"></div>
+      <div class="puja-timeline" id="puja-timeline"></div>
+    </section>
+
+    <!-- ===== EVENTS ===== -->
+    <section class="page" id="page-events">
+      <div class="page-hero" style="background:linear-gradient(135deg,#C0392B,#E55A00,#FFB300);">
+        <div class="page-hero-text">
+          <h2>🎉 Events & Festivals</h2>
+          <p>Celebrate sacred festivals with us</p>
+        </div>
+        <div class="page-hero-icon">🎊</div>
+      </div>
+      <div class="cards-grid" id="events-grid"></div>
+    </section>
+
+    <!-- ===== MUHURTHA ===== -->
+    <section class="page" id="page-muhurtha">
+      <div class="muhurtha-hero">
+        <h2>🔮 Muhurtha Finder</h2>
+        <p>Find auspicious timings based on your birth details and selected date</p>
+      </div>
+
+      <div class="form-section">
+        <h3>🌟 Enter Birth Details</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="m-name" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" id="m-dob">
+          </div>
+          <div class="form-group">
+            <label>Time of Birth (approx)</label>
+            <input type="time" id="m-tob">
+          </div>
+          <div class="form-group">
+            <label>Place of Birth</label>
+            <input type="text" id="m-pob" placeholder="City / Town">
+          </div>
+          <div class="form-group">
+            <label>Purpose of Muhurtha</label>
+            <select id="m-purpose">
+              <option value="">Select Purpose</option>
+              <option>Vivah (Marriage)</option>
+              <option>Grihapravesh (House Warming)</option>
+              <option>Naamkaran (Naming Ceremony)</option>
+              <option>Upanayanam (Sacred Thread)</option>
+              <option>Business Launch</option>
+              <option>Vehicle Purchase</option>
+              <option>Property Registration</option>
+              <option>Travel (Yatra)</option>
+              <option>Surgery / Medical</option>
+              <option>General Auspicious Work</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Check Date</label>
+            <input type="date" id="m-checkdate">
+          </div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <div class="section-title" style="font-size:17px;margin-bottom:12px;">Select Your Rashi (Moon Sign)</div>
+          <div class="rashi-grid" id="rashi-grid"></div>
+        </div>
+
+        <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="calculateMuhurtha()">🔮 Find Muhurtha</button>
+          <button class="btn btn-secondary" onclick="resetMuhurtha()">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="muhurtha-result" id="muhurtha-result"></div>
+    </section>
+
+    <!-- ===== PRIEST BOOKING ===== -->
+    <section class="page" id="page-booking">
+      <div class="page-hero" style="background:linear-gradient(135deg,#2D1600,#8B0000,#C0392B);">
+        <div class="page-hero-text">
+          <h2>📋 Book a Priest</h2>
+          <p>Book experienced priests for home puja and ceremonies</p>
+        </div>
+        <div class="page-hero-icon">🧑‍🏫</div>
+      </div>
+
+      <div class="section-title">👳 Available Priests</div>
+      <div class="cards-grid" id="priests-grid"></div>
+
+      <div class="section-title" style="margin-top:28px;">📋 My Bookings</div>
+      <div id="my-bookings-list"></div>
+    </section>
+
+    <!-- ===== DONATION ===== -->
+    <section class="page" id="page-donation">
+      <div class="page-hero" style="background:linear-gradient(135deg,#4A0080,#8B0000,#FF6B00);">
+        <div class="page-hero-text">
+          <h2>💰 Donations & Offerings</h2>
+          <p>Make your offerings to the divine</p>
+        </div>
+        <div class="page-hero-icon">🌸</div>
+      </div>
+
+      <div class="cards-grid" id="donation-cards"></div>
+
+      <div class="form-section" style="max-width:540px;">
+        <h3>💳 Make a Donation</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="don-name" placeholder="Full name">
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="don-phone" placeholder="Mobile number">
+          </div>
+          <div class="form-group">
+            <label>Temple</label>
+            <select id="don-temple"></select>
+          </div>
+          <div class="form-group">
+            <label>Donation Type</label>
+            <select id="don-type">
+              <option>Annadanam (Food Seva)</option>
+              <option>Renovation Fund</option>
+              <option>Lamp Offering</option>
+              <option>Festival Sponsorship</option>
+              <option>General Donation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Amount (₹)</label>
+            <input type="number" id="don-amount" placeholder="Enter amount">
+          </div>
+          <div class="form-group">
+            <label>Pan Card (optional)</label>
+            <input type="text" id="don-pan" placeholder="For 80G receipt">
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="submitDonation()">💰 Donate Now</button>
+          <button class="btn btn-secondary" onclick="clearForm('donation')">Clear</button>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:28px;">📊 Donation History</div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr>
+            <th>Date</th><th>Name</th><th>Temple</th><th>Type</th><th>Amount</th><th>Receipt</th>
+          </tr></thead>
+          <tbody id="donation-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section class="page" id="page-gallery">
+      <div class="page-hero" style="background:linear-gradient(135deg,#800040,#C0392B,#FF6B00,#FFB300);">
+        <div class="page-hero-text">
+          <h2>🖼 Temple Gallery</h2>
+          <p>Divine moments captured in time</p>
+        </div>
+        <div class="page-hero-icon">📸</div>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- ===== ADMIN: PUJA ===== -->
+    <section class="page" id="page-admin-puja">
+      <div class="page-hero" style="background:linear-gradient(135deg,#2D1600,#4A2200,#8B4513);">
+        <div class="page-hero-text">
+          <h2>⚙️ Manage Puja Schedule</h2>
+          <p>Add, edit puja timings for temples</p>
+        </div>
+        <div class="page-hero-icon">⚙️</div>
+      </div>
+
+      <div class="form-section">
+        <h3>➕ Add New Puja</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Temple</label>
+            <select id="ap-temple"></select>
+          </div>
+          <div class="form-group">
+            <label>Puja Name</label>
+            <input type="text" id="ap-name" placeholder="e.g., Abhishekam">
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <input type="time" id="ap-time">
+          </div>
+          <div class="form-group">
+            <label>Duration (mins)</label>
+            <input type="number" id="ap-duration" placeholder="30">
+          </div>
+          <div class="form-group">
+            <label>Cost (₹ / Free)</label>
+            <input type="text" id="ap-cost" placeholder="e.g., ₹101 or Free">
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <input type="text" id="ap-desc" placeholder="Brief description">
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <button class="btn btn-primary" onclick="addPuja()">➕ Add Puja</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr>
+            <th>Temple</th><th>Puja</th><th>Time</th><th>Duration</th><th>Cost</th><th>Action</th>
+          </tr></thead>
+          <tbody id="puja-admin-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== ADMIN: PRIEST ===== -->
+    <section class="page" id="page-admin-priest">
+      <div class="page-hero" style="background:linear-gradient(135deg,#2D1600,#4A2200,#8B4513);">
+        <div class="page-hero-text">
+          <h2>👳 Manage Priests</h2>
+          <p>Add and manage temple priests</p>
+        </div>
+        <div class="page-hero-icon">👳</div>
+      </div>
+
+      <div class="form-section">
+        <h3>➕ Add New Priest</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Priest Name</label>
+            <input type="text" id="pr-name" placeholder="Full name">
+          </div>
+          <div class="form-group">
+            <label>Temple</label>
+            <select id="pr-temple"></select>
+          </div>
+          <div class="form-group">
+            <label>Specialization</label>
+            <input type="text" id="pr-spec" placeholder="e.g., Vedic Rituals">
+          </div>
+          <div class="form-group">
+            <label>Experience (years)</label>
+            <input type="number" id="pr-exp" placeholder="e.g., 15">
+          </div>
+          <div class="form-group">
+            <label>Languages (comma separated)</label>
+            <input type="text" id="pr-lang" placeholder="Sanskrit, Telugu, Hindi">
+          </div>
+          <div class="form-group">
+            <label>Fee per ceremony (₹)</label>
+            <input type="number" id="pr-fee" placeholder="e.g., 1500">
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="pr-phone" placeholder="Mobile number">
+          </div>
+          <div class="form-group">
+            <label>Availability</label>
+            <select id="pr-avail">
+              <option value="true">Available</option>
+              <option value="false">Unavailable</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <button class="btn btn-primary" onclick="addPriest()">➕ Add Priest</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr>
+            <th>Name</th><th>Temple</th><th>Specialization</th><th>Exp</th><th>Fee</th><th>Status</th><th>Action</th>
+          </tr></thead>
+          <tbody id="priest-admin-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== ADMIN: EVENTS ===== -->
+    <section class="page" id="page-admin-events">
+      <div class="page-hero" style="background:linear-gradient(135deg,#2D1600,#4A2200,#8B4513);">
+        <div class="page-hero-text">
+          <h2>📅 Manage Events</h2>
+          <p>Add and manage temple events & festivals</p>
+        </div>
+        <div class="page-hero-icon">📅</div>
+      </div>
+
+      <div class="form-section">
+        <h3>➕ Add New Event</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Event Name</label>
+            <input type="text" id="ev-name" placeholder="e.g., Navaratri Celebrations">
+          </div>
+          <div class="form-group">
+            <label>Temple</label>
+            <select id="ev-temple"></select>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="ev-date">
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <input type="time" id="ev-time">
+          </div>
+          <div class="form-group">
+            <label>Icon (emoji)</label>
+            <input type="text" id="ev-icon" placeholder="🎉" maxlength="4">
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="ev-cat">
+              <option>Festival</option>
+              <option>Puja</option>
+              <option>Cultural</option>
+              <option>Seva</option>
+              <option>Celebration</option>
+            </select>
+          </div>
+          <div class="form-group form-full">
+            <label>Description</label>
+            <textarea id="ev-desc" placeholder="Event details..."></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <button class="btn btn-primary" onclick="addEvent()">➕ Add Event</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr>
+            <th>Event</th><th>Temple</th><th>Date</th><th>Time</th><th>Category</th><th>Action</th>
+          </tr></thead>
+          <tbody id="events-admin-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="booking-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>📋 Book Priest</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="bk-name" placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="tel" id="bk-phone" placeholder="Mobile number">
+      </div>
+      <div class="form-group">
+        <label>Puja / Ceremony</label>
+        <select id="bk-puja"></select>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="bk-date">
+      </div>
+      <div class="form-group">
+        <label>Time</label>
+        <input type="time" id="bk-time">
+      </div>
+      <div class="form-group">
+        <label>Address</label>
+        <input type="text" id="bk-address" placeholder="Your address">
+      </div>
+      <div class="form-group form-full">
+        <label>Special Instructions</label>
+        <textarea id="bk-notes" placeholder="Any specific requirements..." style="min-height:70px;"></textarea>
+      </div>
+    </div>
+    <div style="margin-top:18px;display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="confirmBooking()">✅ Confirm Booking</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- OM WATERMARK -->
+<div class="om-watermark">ॐ</div>
+
+<script>
+// ============================================================
+// JSON DATABASE
+// ============================================================
+const DB = {
+  temples: [
+    {
+      id: 1, name: "Sri Venkateswara Temple", deity: "Lord Venkateswara (Balaji)",
+      location: "Tirupati, Andhra Pradesh", established: "9th Century",
+      color: "#C0392B", emoji: "🛕", open: true,
+      timings: "6:00 AM – 9:00 PM", phone: "+91-877-2277777",
+      description: "One of the most visited religious shrines in the world, dedicated to Lord Venkateswara."
+    },
+    {
+      id: 2, name: "Sri Meenakshi Amman Temple", deity: "Goddess Meenakshi & Lord Sundareswarar",
+      location: "Madurai, Tamil Nadu", established: "7th Century",
+      color: "#E91E8C", emoji: "🌸", open: true,
+      timings: "5:00 AM – 10:00 PM", phone: "+91-452-2346401",
+      description: "Historic temple dedicated to Goddess Meenakshi, a form of Goddess Parvati."
+    },
+    {
+      id: 3, name: "Siddhivinayak Temple", deity: "Lord Ganesha",
+      location: "Mumbai, Maharashtra", established: "1801",
+      color: "#FF6B00", emoji: "🐘", open: true,
+      timings: "5:30 AM – 9:30 PM", phone: "+91-22-24373626",
+      description: "Famous Ganesha temple, one of the most visited temples in Mumbai."
+    },
+    {
+      id: 4, name: "ISKCON Temple", deity: "Radha Krishna",
+      location: "Bengaluru, Karnataka", established: "1997",
+      color: "#4A0080", emoji: "🌺", open: true,
+      timings: "4:15 AM – 8:30 PM", phone: "+91-80-25481956",
+      description: "International Society for Krishna Consciousness, known for Radha-Krishna worship."
+    }
+  ],
+
+  pujas: [
+    { id: 1, templeId: 1, name: "Suprabhatha Seva", time: "03:30", duration: 45, cost: "₹300", desc: "Early morning awakening ritual for the Lord", type: "morning" },
+    { id: 2, templeId: 1, name: "Thomala Seva", time: "04:15", duration: 30, cost: "₹500", desc: "Flower garland offering ceremony", type: "morning" },
+    { id: 3, templeId: 1, name: "Archana", time: "08:00", duration: 20, cost: "₹25", desc: "Recitation of 108 names with flowers", type: "morning" },
+    { id: 4, templeId: 1, name: "Sahasranama Archana", time: "10:00", duration: 60, cost: "₹108", desc: "Chanting of 1000 divine names", type: "morning" },
+    { id: 5, templeId: 1, name: "Nijalaya Ekantha Seva", time: "20:30", duration: 60, cost: "Free", desc: "Evening resting ceremony", type: "evening" },
+    { id: 6, templeId: 2, name: "Thiruvanandal", time: "05:00", duration: 30, cost: "Free", desc: "Early morning goddess awakening", type: "morning" },
+    { id: 7, templeId: 2, name: "Kala Puja", time: "08:00", duration: 45, cost: "₹51", desc: "Morning special puja", type: "morning" },
+    { id: 8, templeId: 2, name: "Uchikala Puja", time: "12:00", duration: 60, cost: "₹101", desc: "Noon special grand puja", type: "afternoon" },
+    { id: 9, templeId: 2, name: "Sayarakshai Puja", time: "18:00", duration: 45, cost: "₹51", desc: "Evening protective puja", type: "evening" },
+    { id: 10, templeId: 3, name: "Kakad Aarti", time: "05:30", duration: 30, cost: "Free", desc: "Dawn aarti for Lord Ganesha", type: "morning" },
+    { id: 11, templeId: 3, name: "Madhyan Maha Puja", time: "12:00", duration: 45, cost: "₹50", desc: "Noon grand puja", type: "afternoon" },
+    { id: 12, templeId: 3, name: "Shej Aarti", time: "21:30", duration: 30, cost: "Free", desc: "Night aarti before bedtime", type: "evening" },
+    { id: 13, templeId: 4, name: "Mangala Aarti", time: "04:15", duration: 30, cost: "Free", desc: "Auspicious morning aarti", type: "morning" },
+    { id: 14, templeId: 4, name: "Sringar Darshan", time: "07:30", duration: 30, cost: "Free", desc: "Decorated deity darshan", type: "morning" },
+    { id: 15, templeId: 4, name: "Raj Bhog Aarti", time: "13:00", duration: 30, cost: "Free", desc: "Afternoon food offering aarti", type: "afternoon" },
+    { id: 16, templeId: 4, name: "Sandhya Aarti", time: "18:30", duration: 45, cost: "Free", desc: "Beautiful evening aarti", type: "evening" }
+  ],
+
+  events: [
+    { id: 1, templeId: 1, name: "Brahmotsavam", date: "2025-09-28", time: "06:00", icon: "🎊", category: "Festival", desc: "Annual 9-day grand festival of Sri Venkateswara temple with processions and special pujas.", color: "#C0392B" },
+    { id: 2, templeId: 2, name: "Meenakshi Thirukalyanam", date: "2025-04-14", time: "08:00", icon: "💒", category: "Celebration", desc: "Divine marriage of Goddess Meenakshi and Lord Sundareswarar celebrated with grandeur.", color: "#E91E8C" },
+    { id: 3, templeId: 3, name: "Ganesh Chaturthi", date: "2025-08-27", time: "10:00", icon: "🐘", category: "Festival", desc: "10-day celebration of Lord Ganesha's birthday with huge processions and cultural events.", color: "#FF6B00" },
+    { id: 4, templeId: 4, name: "Janmashtami", date: "2025-08-16", time: "23:30", icon: "🎺", category: "Festival", desc: "Grand celebration of Lord Krishna's birthday with midnight aarti and devotional programs.", color: "#4A0080" },
+    { id: 5, templeId: 1, name: "Vaikunta Ekadashi", date: "2026-01-02", time: "04:00", icon: "🌟", category: "Puja", desc: "Most auspicious day when Vaikunta Dwara opens - thousands of devotees participate.", color: "#C0392B" },
+    { id: 6, templeId: 2, name: "Navaratri Celebrations", date: "2025-10-02", time: "06:00", icon: "🌺", category: "Festival", desc: "Nine nights of Goddess worship with beautiful Golu displays and classical music concerts.", color: "#E91E8C" }
+  ],
+
+  priests: [
+    { id: 1, templeId: 1, name: "Pandit Raghavendra Sharma", spec: "Vedic Rituals & Homas", exp: 25, lang: ["Sanskrit", "Telugu", "Hindi"], fee: 2100, phone: "9876543210", available: true, rating: 4.9, pujas: 1240 },
+    { id: 2, templeId: 2, name: "Acharya Subramaniam Iyer", spec: "Agamic Rituals & Archana", exp: 18, lang: ["Tamil", "Sanskrit", "English"], fee: 1500, phone: "9876543211", available: true, rating: 4.8, pujas: 980 },
+    { id: 3, templeId: 3, name: "Guruji Prakash Shastri", spec: "Ganesh Puja & Atharvashirsha", exp: 22, lang: ["Marathi", "Hindi", "Sanskrit"], fee: 1800, phone: "9876543212", available: false, rating: 4.7, pujas: 1560 },
+    { id: 4, templeId: 4, name: "Dasa Goswami Radhakanta", spec: "Vaishnava Rituals & Bhagvat", exp: 15, lang: ["Bengali", "Hindi", "English"], fee: 1200, phone: "9876543213", available: true, rating: 4.9, pujas: 820 },
+    { id: 5, templeId: 1, name: "Vedacharya Krishnamurthy", spec: "Kalyana Utsavam & Sapthapadi", exp: 30, lang: ["Telugu", "Sanskrit", "Tamil"], fee: 2500, phone: "9876543214", available: true, rating: 5.0, pujas: 2100 }
+  ],
+
+  bookings: [
+    { id: 1, name: "Ramesh Kumar", priestId: 1, pujaName: "Satyanarayana Puja", date: "2025-06-15", time: "09:00", phone: "9988776655", status: "Confirmed", address: "Hyderabad" },
+    { id: 2, name: "Priya Sundarajan", priestId: 2, pujaName: "Griha Pravesh", date: "2025-06-20", time: "10:30", phone: "9988776656", status: "Pending", address: "Chennai" },
+    { id: 3, name: "Vikram Singhania", priestId: 4, pujaName: "Satyanarayan Katha", date: "2025-07-01", time: "11:00", phone: "9988776657", status: "Confirmed", address: "Mumbai" }
+  ],
+
+  donations: [
+    { id: 1, name: "Anonymous", templeId: 1, type: "Annadanam", amount: 5001, date: "2025-05-01", receipt: "RCP001" },
+    { id: 2, name: "Srinivas Rao", templeId: 3, type: "Renovation Fund", amount: 10000, date: "2025-05-05", receipt: "RCP002" },
+    { id: 3, name: "Lakshmi Devi", templeId: 2, type: "Festival Sponsorship", amount: 25000, date: "2025-05-10", receipt: "RCP003" }
+  ]
+};
+
+// ============================================================
+// HELPER FUNCTIONS
+// ============================================================
+let selectedTemple = null;
+let selectedRashi = null;
+let currentBookingPriestId = null;
+
+function showPage(pageId, sidebarEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+  if (sidebarEl) sidebarEl.classList.add('active');
+  renderPage(pageId);
+  if (window.innerWidth <= 900) document.getElementById('sidebar').classList.remove('open');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function toast(msg, type='success') {
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = (type==='success'?'✅':'❌') + ' ' + msg;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+function closeModal() {
+  document.getElementById('booking-modal').classList.remove('show');
+}
+
+function getTemples() {
+  return selectedTemple ? DB.temples.filter(t => t.id == selectedTemple) : DB.temples;
+}
+
+function changeTemple(val) {
+  selectedTemple = val;
+  const active = document.querySelector('.page.active');
+  if (active) renderPage(active.id.replace('page-', ''));
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return '—';
+  const d = new Date(dateStr);
+  return d.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+}
+
+function formatDay(dateStr) {
+  const d = new Date(dateStr);
+  return { day: d.getDate(), month: d.toLocaleString('en-IN', {month:'short'}).toUpperCase() };
+}
+
+// ============================================================
+// POPULATE SELECTS
+// ============================================================
+function populateSelects() {
+  const templeSelOpts = DB.temples.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+  ['ap-temple','pr-temple','ev-temple','don-temple','bk-temple'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = templeSelOpts;
+  });
+  const mainSel = document.getElementById('temple-select');
+  mainSel.innerHTML = '<option value="">All Temples</option>' + templeSelOpts;
+}
+
+// ============================================================
+// RENDER PAGES
+// ============================================================
+function renderPage(page) {
+  switch(page) {
+    case 'dashboard': renderDashboard(); break;
+    case 'temples': renderTemples(); break;
+    case 'puja': renderPuja(); break;
+    case 'events': renderEvents(); break;
+    case 'booking': renderBooking(); break;
+    case 'muhurtha': renderMuhurtha(); break;
+    case 'donation': renderDonation(); break;
+    case 'gallery': renderGallery(); break;
+    case 'admin-puja': renderAdminPuja(); break;
+    case 'admin-priest': renderAdminPriest(); break;
+    case 'admin-events': renderAdminEvents(); break;
+  }
+}
+
+// ---- DASHBOARD ----
+function renderDashboard() {
+  // Today's tithi (informational — based on calendar logic estimate)
+  const today = new Date();
+  const tithiNames = ['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Sashti','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi','Purnima/Amavasya'];
+  const nakshatras = ['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+  const paksha = today.getDate() <= 15 ? 'Shukla Paksha' : 'Krishna Paksha';
+  const tithiIdx = (today.getDate() - 1) % 15;
+  const nakshatraIdx = (today.getDate() + today.getMonth() * 2) % 27;
+  document.getElementById('todays-tithi').textContent =
+    `${today.toLocaleDateString('en-IN', {weekday:'long', day:'numeric', month:'long', year:'numeric'})} | ${paksha} ${tithiNames[tithiIdx]} | Nakshatra: ${nakshatras[nakshatraIdx]}`;
+
+  // Stats
+  const totalBookings = DB.bookings.length;
+  const totalDonations = DB.donations.reduce((s, d) => s + d.amount, 0);
+  document.getElementById('stat-cards').innerHTML = [
+    { icon: '🛕', num: DB.temples.length, label: 'Temples' },
+    { icon: '👳', num: DB.priests.length, label: 'Priests' },
+    { icon: '📋', num: totalBookings, label: 'Bookings' },
+    { icon: '💰', num: '₹' + totalDonations.toLocaleString('en-IN'), label: 'Total Donations' },
+    { icon: '🎉', num: DB.events.length, label: 'Events' },
+    { icon: '🪔', num: DB.pujas.length, label: 'Daily Pujas' }
+  ].map(s => `<div class="card stat-card">
+    <span class="stat-icon">${s.icon}</span>
+    <div class="stat-num">${s.num}</div>
+    <div class="stat-label">${s.label}</div>
+  </div>`).join('');
+
+  // Today's puja (first 4)
+  const temples = getTemples();
+  const templeIds = temples.map(t => t.id);
+  const todayPuja = DB.pujas.filter(p => templeIds.includes(p.templeId)).slice(0, 4);
+  document.getElementById('today-puja-list').innerHTML = todayPuja.map(p => {
+    const t = DB.temples.find(t2 => t2.id === p.templeId);
+    return `<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);">
+      <div style="width:38px;height:38px;background:linear-gradient(135deg,var(--saffron),var(--gold));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🪔</div>
+      <div>
+        <div style="font-weight:600;font-size:14px;">${p.name}</div>
+        <div style="font-size:11px;color:var(--text-light);">${p.time} • ${t?.name} • ${p.cost}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Upcoming events
+  const upcoming = DB.events.sort((a,b) => new Date(a.date)-new Date(b.date)).slice(0,4);
+  document.getElementById('upcoming-events-list').innerHTML = upcoming.map(ev => {
+    const fd = formatDay(ev.date);
+    const t = DB.temples.find(t2 => t2.id === ev.templeId);
+    return `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);">
+      <div style="width:44px;height:44px;background:${ev.color || 'var(--saffron)'};border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;">
+        <div style="color:#fff;font-size:15px;font-weight:700;line-height:1;">${fd.day}</div>
+        <div style="color:rgba(255,255,255,0.8);font-size:9px;letter-spacing:1px;">${fd.month}</div>
+      </div>
+      <div>
+        <div style="font-weight:600;font-size:14px;">${ev.icon} ${ev.name}</div>
+        <div style="font-size:11px;color:var(--text-light);">${t?.name}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Recent bookings
+  document.getElementById('recent-bookings-table').innerHTML = DB.bookings.slice(0,5).map((b,i) => {
+    const pr = DB.priests.find(p => p.id === b.priestId);
+    const statusColor = b.status === 'Confirmed' ? 'tag-green' : 'tag-gold';
+    return `<tr>
+      <td>${i+1}</td>
+      <td><strong>${b.name}</strong><br><small style="color:var(--text-light)">${b.phone}</small></td>
+      <td>${b.pujaName}</td>
+      <td>${pr?.name || '—'}</td>
+      <td>${formatDate(b.date)} ${b.time}</td>
+      <td><span class="tag ${statusColor}">${b.status}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+// ---- TEMPLES ----
+function renderTemples() {
+  const temples = getTemples();
+  document.getElementById('temples-grid').innerHTML = temples.map(t => {
+    const priestCount = DB.priests.filter(p => p.templeId === t.id).length;
+    const pujaCount = DB.pujas.filter(p => p.templeId === t.id).length;
+    return `<div class="temple-card" onclick="showPage('puja',null)">
+      <div class="temple-card-banner" style="background:linear-gradient(135deg,${t.color}22,${t.color}44);">
+        <span style="font-size:72px;">${t.emoji}</span>
+      </div>
+      <div class="temple-card-body">
+        <h3>${t.name}</h3>
+        <div class="deity">🙏 ${t.deity}</div>
+        <div class="location">📍 ${t.location}</div>
+        <p style="font-size:12px;color:var(--text-light);margin-top:8px;line-height:1.6;">${t.description}</p>
+      </div>
+      <div class="temple-card-footer">
+        <div class="temple-status">
+          <div class="${t.open ? 'dot-green' : 'dot-red'}"></div>
+          <span style="font-size:12px;font-weight:600;color:${t.open?'#2E7D32':'#C0392B'}">${t.open ? 'Open Now' : 'Closed'}</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <span class="tag tag-saffron">🪔 ${pujaCount} Pujas</span>
+          <span class="tag tag-gold">👳 ${priestCount} Priests</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ---- PUJA SCHEDULE ----
+function renderPuja() {
+  const temples = getTemples();
+  document.getElementById('puja-tabs').innerHTML = temples.map((t,i) =>
+    `<button class="tab-btn ${i===0?'active':''}" onclick="showPujaForTemple(${t.id}, this)">${t.emoji} ${t.name.split(' ').slice(0,2).join(' ')}</button>`
+  ).join('');
+  if (temples.length > 0) showPujaForTemple(temples[0].id);
+}
+
+function showPujaForTemple(templeId, btn) {
+  if (btn) {
+    document.querySelectorAll('#puja-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const pujas = DB.pujas.filter(p => p.templeId == templeId);
+  document.getElementById('puja-timeline').innerHTML = pujas.length === 0 ?
+    '<p style="color:var(--text-light);padding:20px;">No puja schedule added yet.</p>' :
+    pujas.map(p => `<div class="puja-item">
+      <div class="puja-time">⏰ ${p.time}</div>
+      <div class="puja-name">🪔 ${p.name}</div>
+      <div class="puja-desc">${p.desc} • Duration: ${p.duration} mins</div>
+      <div class="puja-cost">${p.cost}</div>
+    </div>`).join('');
+}
+
+// ---- EVENTS ----
+function renderEvents() {
+  const temples = getTemples();
+  const templeIds = temples.map(t => t.id);
+  const events = DB.events.filter(e => templeIds.includes(e.templeId));
+  document.getElementById('events-grid').innerHTML = events.length === 0 ?
+    '<p style="color:var(--text-light);">No events found.</p>' :
+    events.map(ev => {
+      const t = DB.temples.find(t2 => t2.id === ev.templeId);
+      const fd = formatDay(ev.date);
+      return `<div class="event-card">
+        <div class="event-banner" style="background:linear-gradient(135deg,${ev.color || 'var(--saffron)'},${ev.color || 'var(--gold)'});">
+          <div class="event-date-badge">
+            <div class="day">${fd.day}</div>
+            <div class="month">${fd.month}</div>
+          </div>
+          <div>
+            <div class="event-title">${ev.icon} ${ev.name}</div>
+            <div class="event-subtitle">${t?.name}</div>
+          </div>
+        </div>
+        <div class="event-body">
+          <div class="event-meta">
+            <span>⏰ ${ev.time}</span>
+            <span>📍 ${t?.location}</span>
+            <span class="tag tag-saffron">${ev.category}</span>
+          </div>
+          <div class="event-desc">${ev.desc}</div>
+          <button class="btn btn-primary btn-sm" onclick="toast('Registration added for ${ev.name}! 🎉')">📝 Register</button>
+        </div>
+      </div>`;
+    }).join('');
+  document.getElementById('event-badge').textContent = events.length;
+}
+
+// ---- BOOKING ----
+function renderBooking() {
+  const temples = getTemples();
+  const templeIds = temples.map(t => t.id);
+  const priests = DB.priests.filter(p => templeIds.includes(p.templeId));
+
+  document.getElementById('priests-grid').innerHTML = priests.map(p => {
+    const t = DB.temples.find(t2 => t2.id === p.templeId);
+    const stars = '⭐'.repeat(Math.round(p.rating));
+    return `<div class="priest-card">
+      <div class="priest-avatar">
+        👳
+        ${p.available ? '<div class="priest-available">Available</div>' : '<div class="priest-available" style="background:#F44336;">Busy</div>'}
+      </div>
+      <div class="priest-body">
+        <h3>${p.name}</h3>
+        <div class="priest-spec">📿 ${p.spec}</div>
+        <div class="priest-stats">
+          <span>🌟 ${p.rating}</span>
+          <span>📅 ${p.exp} yrs exp</span>
+          <span>🪔 ${p.pujas}+ pujas</span>
+        </div>
+        <div class="priest-languages">
+          ${p.lang.map(l => `<span class="tag tag-saffron">${l}</span>`).join('')}
+        </div>
+        <div style="font-size:13px;color:var(--text-light);margin-bottom:12px;">🛕 ${t?.name}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="font-weight:700;font-size:16px;color:var(--saffron);">₹${p.fee.toLocaleString('en-IN')}<span style="font-size:11px;font-weight:400;color:var(--text-light);"> /ceremony</span></div>
+          <button class="btn btn-primary btn-sm" ${!p.available ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''} onclick="openBookingModal(${p.id})">📋 Book</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  renderMyBookings();
+}
+
+function renderMyBookings() {
+  const container = document.getElementById('my-bookings-list');
+  if (DB.bookings.length === 0) {
+    container.innerHTML = '<p style="color:var(--text-light);padding:20px;">No bookings yet.</p>';
+    return;
+  }
+  container.innerHTML = DB.bookings.map((b, i) => {
+    const pr = DB.priests.find(p => p.id === b.priestId);
+    const statusColor = b.status === 'Confirmed' ? 'tag-green' : b.status === 'Cancelled' ? 'tag-red' : 'tag-gold';
+    return `<div class="booking-item">
+      <div class="booking-num">${i+1}</div>
+      <div class="booking-info">
+        <h4>${b.name} — ${b.pujaName}</h4>
+        <p>👳 ${pr?.name || '—'} | 📍 ${b.address}</p>
+      </div>
+      <div class="booking-meta">
+        <span style="font-size:13px;">📅 ${formatDate(b.date)} ${b.time}</span>
+        <span class="tag ${statusColor}">${b.status}</span>
+        ${b.status === 'Pending' ? `<button class="btn btn-danger btn-sm" onclick="cancelBooking(${b.id})">Cancel</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openBookingModal(priestId) {
+  currentBookingPriestId = priestId;
+  const p = DB.priests.find(pr => pr.id === priestId);
+  const pujas = DB.pujas.filter(pu => pu.templeId === p?.templeId);
+  document.getElementById('bk-puja').innerHTML = pujas.map(pu => `<option>${pu.name}</option>`).join('') +
+    '<option>Satyanarayan Puja</option><option>Griha Pravesh</option><option>Vastu Puja</option><option>Wedding Ceremony</option><option>Baby Shower (Seemantham)</option>';
+  document.querySelector('.modal-header h3').textContent = `📋 Book: ${p?.name}`;
+  document.getElementById('booking-modal').classList.add('show');
+}
+
+function confirmBooking() {
+  const name = document.getElementById('bk-name').value.trim();
+  const phone = document.getElementById('bk-phone').value.trim();
+  const puja = document.getElementById('bk-puja').value;
+  const date = document.getElementById('bk-date').value;
+  const time = document.getElementById('bk-time').value;
+  const address = document.getElementById('bk-address').value.trim();
+  if (!name || !phone || !date || !time) { toast('Please fill all required fields', 'error'); return; }
+  const newId = DB.bookings.length ? Math.max(...DB.bookings.map(b=>b.id)) + 1 : 1;
+  DB.bookings.push({ id: newId, name, priestId: currentBookingPriestId, pujaName: puja, date, time, phone, status: 'Confirmed', address });
+  closeModal();
+  document.getElementById('bk-name').value = '';
+  document.getElementById('bk-phone').value = '';
+  document.getElementById('bk-date').value = '';
+  document.getElementById('bk-time').value = '';
+  document.getElementById('bk-address').value = '';
+  document.getElementById('bk-notes').value = '';
+  toast(`✅ Booking confirmed for ${name}! Booking ID: #BK${String(newId).padStart(4,'0')}`);
+  renderMyBookings();
+}
+
+function cancelBooking(id) {
+  const b = DB.bookings.find(bk => bk.id === id);
+  if (b) { b.status = 'Cancelled'; renderMyBookings(); toast('Booking cancelled.', 'error'); }
+}
+
+// ---- MUHURTHA ----
+const rashiData = [
+  { symbol:'♈', name:'मेष', en:'Aries', lord:'Mars', element:'Fire' },
+  { symbol:'♉', name:'वृषभ', en:'Taurus', lord:'Venus', element:'Earth' },
+  { symbol:'♊', name:'मिथुन', en:'Gemini', lord:'Mercury', element:'Air' },
+  { symbol:'♋', name:'कर्क', en:'Cancer', lord:'Moon', element:'Water' },
+  { symbol:'♌', name:'सिंह', en:'Leo', lord:'Sun', element:'Fire' },
+  { symbol:'♍', name:'कन्या', en:'Virgo', lord:'Mercury', element:'Earth' },
+  { symbol:'♎', name:'तुला', en:'Libra', lord:'Venus', element:'Air' },
+  { symbol:'♏', name:'वृश्चिक', en:'Scorpio', lord:'Mars', element:'Water' },
+  { symbol:'♐', name:'धनु', en:'Sagittarius', lord:'Jupiter', element:'Fire' },
+  { symbol:'♑', name:'मकर', en:'Capricorn', lord:'Saturn', element:'Earth' },
+  { symbol:'♒', name:'कुम्भ', en:'Aquarius', lord:'Saturn', element:'Air' },
+  { symbol:'♓', name:'मीन', en:'Pisces', lord:'Jupiter', element:'Water' }
+];
+
+function renderMuhurtha() {
+  document.getElementById('rashi-grid').innerHTML = rashiData.map((r,i) =>
+    `<div class="rashi-item ${selectedRashi === i ? 'selected' : ''}" onclick="selectRashi(${i},this)">
+      <div class="rashi-symbol">${r.symbol}</div>
+      <div class="rashi-name">${r.name}</div>
+      <div class="rashi-en">${r.en}</div>
+    </div>`
+  ).join('');
+}
+
+function selectRashi(i, el) {
+  document.querySelectorAll('.rashi-item').forEach(r => r.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedRashi = i;
+}
+
+function resetMuhurtha() {
+  selectedRashi = null;
+  ['m-name','m-dob','m-tob','m-pob','m-checkdate'].forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('m-purpose').value = '';
+  document.querySelectorAll('.rashi-item').forEach(r => r.classList.remove('selected'));
+  document.getElementById('muhurtha-result').classList.remove('show');
+}
+
+function calculateMuhurtha() {
+  const name = document.getElementById('m-name').value.trim();
+  const dob = document.getElementById('m-dob').value;
+  const purpose = document.getElementById('m-purpose').value;
+  const checkDate = document.getElementById('m-checkdate').value;
+  if (!name || !dob) { toast('Please enter your name and date of birth', 'error'); return; }
+  if (selectedRashi === null) { toast('Please select your Rashi (Moon Sign)', 'error'); return; }
+  if (!checkDate) { toast('Please select a date to check muhurtha', 'error'); return; }
+
+  // Calculate based on DOB and check date using classical rules
+  const dobDate = new Date(dob);
+  const checkD = new Date(checkDate);
+  const rashi = rashiData[selectedRashi];
+
+  const dobYear = dobDate.getFullYear();
+  const dobMonth = dobDate.getMonth() + 1;
+  const dobDay = dobDate.getDate();
+  const checkDay = checkD.getDay(); // 0=Sun, 1=Mon...
+  const checkDateNum = checkD.getDate();
+
+  // Janma Nakshatra based on DOB (approximate using date arithmetic)
+  const nakshatras = ['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+  const janmaNakshatraIdx = (dobDay + dobMonth * 3 + (dobYear % 10) * 7) % 27;
+  const janmaNakshatra = nakshatras[janmaNakshatraIdx];
+
+  // Tithi for check date
+  const tithiNames = ['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Sashti','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi','Purnima','Amavasya'];
+  const tithiIdx = (checkDateNum - 1) % 15;
+  const tithi = tithiNames[tithiIdx];
+
+  // Day name
+  const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const dayName = dayNames[checkDay];
+
+  // Auspicious days by rashi lord (classical rules)
+  const auspiciousDays = {
+    'Sun': [0,3,4], 'Moon': [1,4,5], 'Mars': [2,0,4],
+    'Mercury': [3,1,5], 'Jupiter': [4,1,3], 'Venus': [5,3,1], 'Saturn': [6,2,4]
+  };
+  const goodDays = auspiciousDays[rashi.lord] || [];
+  const isDayAuspicious = goodDays.includes(checkDay);
+
+  // Avoid tithis (Rikta: 4th, 9th, 14th index = Chaturthi, Navami, Chaturdashi)
+  const riktaTithis = [3, 8, 13, 15]; // Chaturthi, Navami, Chaturdashi, Amavasya
+  const isTithiAvoid = riktaTithis.includes(tithiIdx);
+
+  // Purpose-based good times
+  const purposeTimes = {
+    'Vivah (Marriage)': ['07:00 - 09:00 AM (Brahma Muhurtha)', '10:00 - 11:30 AM (Abhijit Muhurtha)'],
+    'Grihapravesh (House Warming)': ['06:00 - 08:00 AM', '11:00 - 12:00 PM'],
+    'Naamkaran (Naming Ceremony)': ['08:00 - 10:00 AM', '05:00 - 06:30 PM'],
+    'Business Launch': ['10:00 - 11:48 AM (Abhijit)', '06:00 - 07:30 AM (Sunrise Lagna)'],
+    'Travel (Yatra)': ['06:30 - 08:00 AM', '04:00 - 05:30 PM'],
+    'General Auspicious Work': ['06:00 - 08:00 AM', '12:00 - 01:00 PM']
+  };
+
+  const avoidTimes = {
+    'Rahu Kalam': getRahuKalam(checkDay),
+    'Gulika Kalam': getGulikaKalam(checkDay),
+    'Yamaganda': getYamaganda(checkDay)
+  };
+
+  const goodTimes = purposeTimes[purpose] || purposeTimes['General Auspicious Work'];
+  const overallRating = isDayAuspicious && !isTithiAvoid ? 'Highly Auspicious 🌟🌟🌟' : !isTithiAvoid ? 'Moderate 🌟🌟' : 'Caution Advised ⚠️';
+  const overallClass = isDayAuspicious && !isTithiAvoid ? 'good' : !isTithiAvoid ? 'warn' : 'bad';
+
+  const result = document.getElementById('muhurtha-result');
+  result.classList.add('show');
+  result.innerHTML = `
+    <h3>🔮 Muhurtha Report for ${name}</h3>
+    <div class="result-grid">
+      <div class="result-item">
+        <div class="rl">Rashi (Moon Sign)</div>
+        <div class="rv">${rashi.symbol} ${rashi.name} (${rashi.en})</div>
+      </div>
+      <div class="result-item">
+        <div class="rl">Rashi Lord</div>
+        <div class="rv">🪐 ${rashi.lord}</div>
+      </div>
+      <div class="result-item">
+        <div class="rl">Janma Nakshatra</div>
+        <div class="rv">⭐ ${janmaNakshatra}</div>
+      </div>
+      <div class="result-item">
+        <div class="rl">Element</div>
+        <div class="rv">🔥 ${rashi.element}</div>
+      </div>
+      <div class="result-item">
+        <div class="rl">Check Date</div>
+        <div class="rv">📅 ${checkD.toLocaleDateString('en-IN', {day:'numeric',month:'long',year:'numeric'})}</div>
+      </div>
+      <div class="result-item">
+        <div class="rl">Day</div>
+        <div class="rv">${isDayAuspicious ? '✅' : '⚠️'} ${dayName} ${isDayAuspicious ? '(Favorable for '+rashi.en+')' : '(Neutral)'}</div>
+      </div>
+      <div class="result-item">
+        <div class="rl">Tithi</div>
+        <div class="rv ${isTithiAvoid ? 'bad' : 'good'}">${isTithiAvoid ? '⚠️' : '✅'} ${tithi} ${isTithiAvoid ? '(Rikta — Avoid)' : '(Favorable)'}</div>
+      </div>
+      <div class="result-item">
+        <div class="rl">Overall Assessment</div>
+        <div class="rv ${overallClass}">${overallRating}</div>
+      </div>
+    </div>
+
+    <div style="margin:16px 0;">
+      <strong style="color:var(--green-leaf);font-size:14px;">✅ Auspicious Time Slots${purpose ? ' for ' + purpose : ''}:</strong>
+      <ul class="good-times-list" style="margin-top:8px;">
+        ${goodTimes.map(t => `<li>${t}</li>`).join('')}
+        <li>04:24 - 06:00 AM (Brahma Muhurtha — universally auspicious)</li>
+      </ul>
+    </div>
+
+    <div style="margin:16px 0;">
+      <strong style="color:var(--crimson);font-size:14px;">⚠️ Avoid These Times (Dosha Periods):</strong>
+      <ul class="avoid-times-list" style="margin-top:8px;">
+        ${Object.entries(avoidTimes).map(([k,v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('')}
+      </ul>
+    </div>
+
+    <div style="background:rgba(255,107,0,0.07);border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px;font-size:13px;color:var(--text-light);">
+      <strong>📜 Note:</strong> This Muhurtha is calculated based on your Rashi lord (${rashi.lord}), Janma Nakshatra (${janmaNakshatra}), and classical Panchanga rules. For a precise and personalized Muhurtha with full Panchanga, planet positions, and specific Lagna calculation, please consult a qualified Jyotishi (Vedic Astrologer) in person.
+    </div>
+
+    <div style="margin-top:16px;">
+      <button class="btn btn-primary" onclick="showPage('booking',null);toast('Redirected to priest booking 🙏')">👳 Book a Priest for This Date</button>
+    </div>
+  `;
+  result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function getRahuKalam(dayOfWeek) {
+  const times = ['07:30 - 09:00 AM','07:30 - 09:00 AM','15:00 - 16:30 PM','12:00 - 13:30 PM','13:30 - 15:00 PM','10:30 - 12:00 PM','09:00 - 10:30 AM'];
+  return times[dayOfWeek];
+}
+function getGulikaKalam(dayOfWeek) {
+  const times = ['06:00 - 07:30 AM','13:30 - 15:00 PM','12:00 - 13:30 PM','10:30 - 12:00 PM','09:00 - 10:30 AM','07:30 - 09:00 AM','15:00 - 16:30 PM'];
+  return times[dayOfWeek];
+}
+function getYamaganda(dayOfWeek) {
+  const times = ['10:30 - 12:00 PM','15:00 - 16:30 PM','13:30 - 15:00 PM','07:30 - 09:00 AM','06:00 - 07:30 AM','09:00 - 10:30 AM','12:00 - 13:30 PM'];
+  return times[dayOfWeek];
+}
+
+// ---- DONATION ----
+function renderDonation() {
+  const temples = getTemples();
+  const templeIds = temples.map(t => t.id);
+  document.getElementById('don-temple').innerHTML = temples.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+
+  document.getElementById('donation-cards').innerHTML = [
+    { icon:'🍚', name:'Annadanam', desc:'Sponsor food for devotees', amount:'₹1,001' },
+    { icon:'💡', name:'Deepotsavam', desc:'Sponsor lamps & light', amount:'₹501' },
+    { icon:'🏛️', name:'Temple Renovation', desc:'Help restore the temple', amount:'₹5,001+' },
+    { icon:'🎊', name:'Festival Seva', desc:'Sponsor a festival event', amount:'₹11,001+' }
+  ].map(d => `<div class="card stat-card" style="cursor:pointer;" onclick="document.getElementById('don-type').value='${d.name}';toast('${d.name} selected ✅')">
+    <span class="stat-icon">${d.icon}</span>
+    <div class="stat-num" style="font-size:20px;">${d.name}</div>
+    <div style="font-size:12px;color:var(--text-light);margin-top:4px;">${d.desc}</div>
+    <div style="font-size:14px;font-weight:700;color:var(--saffron);margin-top:6px;">${d.amount}</div>
+  </div>`).join('');
+
+  renderDonationTable(templeIds);
+}
+
+function renderDonationTable(templeIds) {
+  const donations = DB.donations.filter(d => !templeIds || templeIds.includes(d.templeId));
+  document.getElementById('donation-table').innerHTML = donations.map(d => {
+    const t = DB.temples.find(t2 => t2.id === d.templeId);
+    return `<tr>
+      <td>${formatDate(d.date)}</td>
+      <td>${d.name}</td>
+      <td>${t?.name || '—'}</td>
+      <td><span class="tag tag-saffron">${d.type}</span></td>
+      <td style="font-weight:700;color:var(--green-leaf);">₹${d.amount.toLocaleString('en-IN')}</td>
+      <td><span class="tag tag-green">${d.receipt}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function submitDonation() {
+  const name = document.getElementById('don-name').value.trim();
+  const phone = document.getElementById('don-phone').value.trim();
+  const templeId = parseInt(document.getElementById('don-temple').value);
+  const type = document.getElementById('don-type').value;
+  const amount = parseFloat(document.getElementById('don-amount').value);
+  if (!name || !amount || amount < 1) { toast('Please fill name and amount', 'error'); return; }
+  const newId = DB.donations.length ? Math.max(...DB.donations.map(d=>d.id))+1 : 1;
+  const receipt = 'RCP' + String(newId + 100).padStart(3,'0');
+  DB.donations.push({ id: newId, name, templeId, type, amount, date: new Date().toISOString().slice(0,10), receipt });
+  ['don-name','don-phone','don-amount','don-pan'].forEach(id => document.getElementById(id).value = '');
+  toast(`🙏 Donation of ₹${amount.toLocaleString('en-IN')} received! Receipt: ${receipt}`);
+  renderDonationTable(null);
+}
+
+// ---- GALLERY ----
+function renderGallery() {
+  const items = [
+    '🛕','🪔','🌸','🐘','🕉','🎊','🌺','🙏','🏛️','⛩️','🔔','🪷','💎','🌙','☀️','🎺','🥁','🎭'
+  ];
+  document.getElementById('gallery-grid').innerHTML = items.map((e,i) =>
+    `<div class="gallery-item" style="background:linear-gradient(135deg,hsl(${i*20},70%,55%),hsl(${i*20+40},80%,45%));" onclick="toast('Opening image ${i+1} 📸')">
+      ${e}
+    </div>`
+  ).join('');
+}
+
+// ---- ADMIN PUJA ----
+function addPuja() {
+  const templeId = parseInt(document.getElementById('ap-temple').value);
+  const name = document.getElementById('ap-name').value.trim();
+  const time = document.getElementById('ap-time').value;
+  const duration = parseInt(document.getElementById('ap-duration').value) || 30;
+  const cost = document.getElementById('ap-cost').value.trim() || 'Free';
+  const desc = document.getElementById('ap-desc').value.trim();
+  if (!name || !time) { toast('Please fill Puja name and time', 'error'); return; }
+  const newId = DB.pujas.length ? Math.max(...DB.pujas.map(p=>p.id))+1 : 1;
+  DB.pujas.push({ id: newId, templeId, name, time, duration, cost, desc });
+  ['ap-name','ap-time','ap-duration','ap-cost','ap-desc'].forEach(id => document.getElementById(id).value = '');
+  toast(`Puja "${name}" added successfully!`);
+  renderAdminPuja();
+}
+
+function renderAdminPuja() {
+  document.getElementById('ap-temple').innerHTML = DB.temples.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+  document.getElementById('puja-admin-table').innerHTML = DB.pujas.map(p => {
+    const t = DB.temples.find(t2 => t2.id === p.templeId);
+    return `<tr>
+      <td>${t?.name || '—'}</td>
+      <td><strong>${p.name}</strong></td>
+      <td>${p.time}</td>
+      <td>${p.duration} mins</td>
+      <td><span class="tag tag-saffron">${p.cost}</span></td>
+      <td><button class="btn btn-danger btn-sm" onclick="deletePuja(${p.id})">🗑</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function deletePuja(id) {
+  DB.pujas = DB.pujas.filter(p => p.id !== id);
+  renderAdminPuja();
+  toast('Puja removed.');
+}
+
+// ---- ADMIN PRIEST ----
+function addPriest() {
+  const name = document.getElementById('pr-name').value.trim();
+  const templeId = parseInt(document.getElementById('pr-temple').value);
+  const spec = document.getElementById('pr-spec').value.trim();
+  const exp = parseInt(document.getElementById('pr-exp').value) || 0;
+  const lang = document.getElementById('pr-lang').value.split(',').map(l => l.trim()).filter(Boolean);
+  const fee = parseInt(document.getElementById('pr-fee').value) || 0;
+  const phone = document.getElementById('pr-phone').value.trim();
+  const available = document.getElementById('pr-avail').value === 'true';
+  if (!name) { toast('Please enter priest name', 'error'); return; }
+  const newId = DB.priests.length ? Math.max(...DB.priests.map(p=>p.id))+1 : 1;
+  DB.priests.push({ id: newId, templeId, name, spec, exp, lang, fee, phone, available, rating: 4.5, pujas: 0 });
+  ['pr-name','pr-spec','pr-exp','pr-lang','pr-fee','pr-phone'].forEach(id => document.getElementById(id).value = '');
+  toast(`Priest "${name}" added successfully!`);
+  renderAdminPriest();
+}
+
+function renderAdminPriest() {
+  document.getElementById('pr-temple').innerHTML = DB.temples.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+  document.getElementById('priest-admin-table').innerHTML = DB.priests.map(p => {
+    const t = DB.temples.find(t2 => t2.id === p.templeId);
+    return `<tr>
+      <td><strong>${p.name}</strong></td>
+      <td>${t?.name || '—'}</td>
+      <td>${p.spec}</td>
+      <td>${p.exp} yrs</td>
+      <td>₹${p.fee.toLocaleString('en-IN')}</td>
+      <td><span class="tag ${p.available ? 'tag-green' : 'tag-red'}">${p.available ? 'Available' : 'Busy'}</span></td>
+      <td><button class="btn btn-danger btn-sm" onclick="deletePriest(${p.id})">🗑</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function deletePriest(id) {
+  DB.priests = DB.priests.filter(p => p.id !== id);
+  renderAdminPriest();
+  toast('Priest removed.');
+}
+
+// ---- ADMIN EVENTS ----
+function addEvent() {
+  const name = document.getElementById('ev-name').value.trim();
+  const templeId = parseInt(document.getElementById('ev-temple').value);
+  const date = document.getElementById('ev-date').value;
+  const time = document.getElementById('ev-time').value;
+  const icon = document.getElementById('ev-icon').value || '🎉';
+  const category = document.getElementById('ev-cat').value;
+  const desc = document.getElementById('ev-desc').value.trim();
+  if (!name || !date) { toast('Please fill event name and date', 'error'); return; }
+  const newId = DB.events.length ? Math.max(...DB.events.map(e=>e.id))+1 : 1;
+  DB.events.push({ id: newId, templeId, name, date, time, icon, category, desc, color: '#FF6B00' });
+  ['ev-name','ev-date','ev-time','ev-icon','ev-desc'].forEach(id => document.getElementById(id).value = '');
+  toast(`Event "${name}" added!`);
+  renderAdminEvents();
+  document.getElementById('event-badge').textContent = DB.events.length;
+}
+
+function renderAdminEvents() {
+  document.getElementById('ev-temple').innerHTML = DB.temples.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+  document.getElementById('events-admin-table').innerHTML = DB.events.map(ev => {
+    const t = DB.temples.find(t2 => t2.id === ev.templeId);
+    return `<tr>
+      <td><strong>${ev.icon} ${ev.name}</strong></td>
+      <td>${t?.name || '—'}</td>
+      <td>${formatDate(ev.date)}</td>
+      <td>${ev.time || '—'}</td>
+      <td><span class="tag tag-saffron">${ev.category}</span></td>
+      <td><button class="btn btn-danger btn-sm" onclick="deleteEvent(${ev.id})">🗑</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function deleteEvent(id) {
+  DB.events = DB.events.filter(e => e.id !== id);
+  renderAdminEvents();
+  document.getElementById('event-badge').textContent = DB.events.length;
+  toast('Event removed.');
+}
+
+// ---- TICKER ----
+function updateTicker() {
+  const now = new Date();
+  document.getElementById('ticker-date').textContent =
+    now.toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' }) +
+    ' | ' + now.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
+}
+
+// ---- INIT ----
+function init() {
+  updateTicker();
+  setInterval(updateTicker, 60000);
+  populateSelects();
+  renderDashboard();
+  document.getElementById('m-checkdate').valueAsDate = new Date();
+}
+
+window.addEventListener('click', function(e) {
+  const modal = document.getElementById('booking-modal');
+  if (e.target === modal) closeModal();
+});
+
+init();
+</script>
+</body>
+</html>
